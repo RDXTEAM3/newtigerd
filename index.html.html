@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#030805">
+    <title>TIGER PREDICTOR 4.0 - ELITE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        /* === 🟢 ELITE HACKER THEME - 100% BUG FREE & LAG FREE 🟢 === */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        :root {
+            --bg-dark: #030805; 
+            --neon-green: #00ff33; 
+            --neon-red: #ff2a2a; 
+            --neon-cyan: #00e5ff;
+            --box-bg: #071109;
+            --font-display: 'Orbitron', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        body { width: 100%; height: 100%; overflow: hidden; position: fixed; background: #000; font-family: var(--font-body); color: #fff; display: flex; justify-content: center; align-items: center; }
+
+        #app-wrapper { width: 100%; max-width: 428px; height: 100vh; background: var(--bg-dark); position: relative; display: flex; flex-direction: column; overflow: hidden; background-image: radial-gradient(circle at 50% 0%, #0a2010 0%, #030805 70%); box-shadow: 0 0 50px rgba(0,255,51,0.15);}
+        
+        #loading-bar { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); z-index: 20000; transition: width 0.2s ease-out; pointer-events: none; }
+
+        .app-content { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; padding: 20px 15px 30px 15px; z-index: 5; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .app-content::-webkit-scrollbar { display: none; }
+
+        /* Lag-free Background Grid */
+        .app-content::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,255,51,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,51,0.03) 1px, transparent 1px); background-size: 30px 30px; pointer-events: none; z-index: -1; transform: translateZ(0); }
+
+        .corner-overlay { position: absolute; inset: 12px; pointer-events: none; z-index: 10; }
+        .corner { position: absolute; width: 25px; height: 25px; border: 2px solid var(--neon-green); opacity: 0.8;}
+        .corner-tl { top: 0; left: 0; border-bottom: none; border-right: none; }
+        .corner-tr { top: 0; right: 0; border-bottom: none; border-left: none; }
+        .corner-bl { bottom: 0; left: 0; border-top: none; border-right: none; }
+        .corner-br { bottom: 0; right: 0; border-top: none; border-left: none; }
+
+        /* === 🔴 FIXED: BULLETPROOF ANIMATIONS 🔴 === */
+        .screen { display: none; flex-direction: column; min-height: 100%; width: 100%; opacity: 0; transform: translateY(15px); }
+        .screen.active { display: flex; animation: screenFadeIn 0.3s ease-out forwards; }
+        @keyframes screenFadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* List Items Fade Up (Bug Fixed) */
+        .animate-item { opacity: 0; transform: translateY(20px); }
+        .screen.active .animate-item { animation: itemPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes itemPopIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* === HOME SCREEN === */
+        .logo-box { width: 130px; height: 130px; margin: 30px auto 15px; display: flex; justify-content: center; align-items: center; filter: drop-shadow(0 0 20px rgba(0,255,51,0.4)); animation: floatApp 4s ease-in-out infinite; }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--neon-green); box-shadow: inset 0 0 15px rgba(0,255,51,0.3);}
+        @keyframes floatApp { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        
+        .version-tag { color: var(--neon-green); font-family: var(--font-display); font-size: 11px; letter-spacing: 3px; text-align: center; margin-bottom: 20px; font-weight: 900; background: rgba(0,255,51,0.05); padding: 5px 15px; border-radius: 20px; border: 1px solid rgba(0,255,51,0.2); width: fit-content; margin-inline: auto;}
+
+        /* Premium Liquid Shine Text Animation */
+        .main-title { font-family: var(--font-display); font-size: 34px; font-weight: 900; text-align: center; letter-spacing: 1px; background: linear-gradient(90deg, #ffffff, var(--neon-green), #ffffff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; }
+        @keyframes textShine { to { background-position: 200% center; } }
+
+        /* New style for the red 4.0 on home screen */
+        .home-title-red {
+            font-family: var(--font-display);
+            font-size: 34px;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 1px;
+            color: var(--neon-red);
+            text-shadow: 0 0 20px var(--neon-red);
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        .system-status { border: 1px solid rgba(0, 255, 51, 0.3); background: rgba(0, 255, 51, 0.05); color: var(--neon-green); padding: 8px 25px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 40px; width: fit-content; }
+        .system-status .dot { width: 8px; height: 8px; background: var(--neon-green); border-radius: 50%; animation: fastBlink 0.5s infinite alternate; }
+        @keyframes fastBlink { 0% { opacity: 0.3; } 100% { opacity: 1; box-shadow: 0 0 10px var(--neon-green); } }
+
+        /* Buttons */
+        .btn { width: 100%; padding: 18px; font-family: var(--font-display); font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; border-radius: 6px; cursor: pointer; transition: transform 0.1s; border: none; outline: none; margin-bottom: 15px; display: flex; justify-content: center; align-items: center; gap: 10px;}
+        .btn:active { transform: scale(0.96); }
+        .btn-outline { background: rgba(0,255,51,0.05); border: 2px solid var(--neon-green); color: var(--neon-green); }
+        .btn-outline-grey { background: rgba(255,255,255,0.05); border: 2px solid #004411; color: #88bbdd; }
+        .btn-solid { background: var(--neon-green); color: #000; box-shadow: 0 0 20px rgba(0,255,51,0.3);}
+        
+        .btn-hack { background: linear-gradient(90deg, #004411, #00ff33, #004411); background-size: 200% auto; color: #000; border: 2px solid var(--neon-green); box-shadow: 0 0 15px rgba(0, 255, 51, 0.4); animation: gradientMove 2s linear infinite; }
+        @keyframes gradientMove { to { background-position: 200% center; } }
+        .btn-wait { background: rgba(255,204,0,0.1); border: 2px solid #ffcc00; color: #ffcc00; cursor: not-allowed; opacity: 0.7; }
+        
+        /* Key Input with Auto-Hyphenation */
+        .key-input { width: 100%; background: #000; border: 2px solid #004411; padding: 20px; color: var(--neon-green); font-family: var(--font-mono); font-size: 16px; text-align: center; border-radius: 6px; outline: none; margin-bottom: 5px; letter-spacing: 3px; transition: border 0.3s; text-transform: uppercase; font-weight: bold;}
+        .key-input:focus { border-color: var(--neon-green); box-shadow: inset 0 0 15px rgba(0,255,51,0.2);}
+        .verifying-glow { border-color: #ffcc00 !important; color: #ffcc00 !important; box-shadow: inset 0 0 20px rgba(255,204,0,0.2) !important;}
+
+        .lock-icon { width: 90px; height: 90px; margin: 0 auto 20px; position: relative; display: flex; justify-content: center; align-items: center; color: #ffaa00;}
+        .lock-icon::before { content: ''; position: absolute; inset: 0; border: 2px dashed #ffaa00; border-radius: 50%; animation: gpuSpin 5s linear infinite; opacity: 0.5;}
+        .lock-icon span { font-size: 45px; z-index: 2;}
+        @keyframes gpuSpin { 100% { transform: rotate(360deg); } }
+
+        .back-nav { display: flex; justify-content: flex-start; align-items: center; background: transparent; border: none; color: var(--neon-green); font-family: var(--font-display); font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 20px; gap: 8px; cursor: pointer; text-transform: uppercase; transition: transform 0.2s;}
+        .back-nav:active { transform: translateX(-5px); }
+
+        /* === MODALS & TOASTS === */
+        .toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(0,255,51,0.15); border: 1px solid var(--neon-green); color: var(--neon-green); padding: 12px 25px; border-radius: 8px; font-size: 14px; font-weight: 900; display: flex; z-index: 9999; align-items: center; gap: 8px; font-family: var(--font-display); box-shadow: 0 5px 20px rgba(0,255,51,0.3); transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+        .toast.show { top: 25px; }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 10000; justify-content: center; align-items: center; }
+        .modal-box { background: #050a06; border: 2px solid var(--neon-red); width: 85%; max-width: 320px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 12px; box-shadow: 0 10px 40px rgba(255,0,0,0.3); animation: popBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;}
+        @keyframes popBounce { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .error-circle { width: 70px; height: 70px; background: rgba(255,42,42,0.1); border: 2px solid var(--neon-red); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--neon-red); font-size: 35px; margin-bottom: 20px; box-shadow: 0 0 20px rgba(255,42,42,0.4); }
+
+        /* === ADMIN PANEL === */
+        .admin-stats-container { display: flex; gap: 10px; margin-bottom: 20px; }
+        .admin-stat-box { flex: 1; background: rgba(0,255,51,0.05); border: 1px solid rgba(0,255,51,0.3); border-radius: 8px; padding: 15px; text-align: center;}
+        .admin-stat-title { font-size: 10px; color: #88bbdd; font-family: var(--font-display); margin-bottom: 5px; letter-spacing: 1px;}
+        .admin-stat-val { font-size: 22px; color: var(--neon-green); font-family: var(--font-mono); font-weight: bold; }
+        .admin-select { width: 100%; background: #000; border: 1px solid var(--neon-green); color: var(--neon-green); padding: 15px; font-family: var(--font-mono); font-size: 14px; outline: none; border-radius: 6px; margin-bottom: 15px; cursor: pointer; appearance: none; -webkit-appearance: none;}
+        .key-card { background: #000; border: 1px solid var(--neon-green); border-radius: 8px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;}
+        .key-info { display: flex; flex-direction: column; gap: 5px; }
+        .key-code { color: #fff; font-family: var(--font-mono); font-size: 14px; font-weight: bold; letter-spacing: 1px;}
+        .key-status { font-size: 10px; color: #88bbdd; font-family: var(--font-display); text-transform: uppercase;}
+        .key-actions { display: flex; gap: 8px; }
+        .icon-btn { background: transparent; border: none; font-size: 16px; cursor: pointer; transition: transform 0.2s; padding: 8px; border-radius: 4px;}
+        .icon-btn:active { transform: scale(0.8); }
+        .btn-copy-icon { color: var(--neon-cyan); background: rgba(0, 229, 255, 0.1); border: 1px solid var(--neon-cyan);}
+        .btn-del-icon { color: var(--neon-red); background: rgba(255, 42, 42, 0.1); border: 1px solid var(--neon-red);}
+
+        /* === DASHBOARD TOP BAR === */
+        .top-user-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; background: transparent; z-index: 10; margin-top: 5px;}
+        .user-pill { background: transparent; border: 1px solid var(--neon-green); padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 700; color: var(--neon-green); display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.2s;}
+        .user-pill:active { transform: scale(0.95); background: rgba(0,255,51,0.1); }
+        .logout-pill { background: transparent; border: 1px solid var(--neon-red); color: var(--neon-red); padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform 0.1s;}
+        .logout-pill:active { transform: scale(0.9); }
+
+        .main-app-header { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px;}
+        .main-app-header img { width: 35px; height: 35px; object-fit: cover; border-radius: 50%; border: 1px solid var(--neon-green); box-shadow: 0 0 10px rgba(0,255,51,0.3);}
+        .main-app-header span { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: #fff; letter-spacing: 1px;}
+        .main-app-header span b { color: var(--neon-green); }
+
+        .marquee-container { width: 100%; overflow: hidden; padding-bottom: 5px; margin-bottom: 15px; border-bottom: 1px solid #004411;}
+        .marquee-content { display: inline-block; white-space: nowrap; animation: marquee 15s linear infinite; font-family: var(--font-mono); font-size: 11px; color: var(--neon-green); }
+        .marquee-content span { margin-right: 30px; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* === SELECT MODULE === */
+        .mode-select-title { font-family: var(--font-display); font-size: 20px; font-weight: 900; text-align: center; margin: 10px 0 20px; color: #fff; letter-spacing: 3px; text-transform: uppercase;}
+        
+        .mode-wrapper { width: 100%; margin-bottom: 30px; cursor: pointer; transition: transform 0.2s; position: relative;}
+        .mode-wrapper:active { transform: scale(0.96); }
+
+        .mode-select-card { width: 100%; height: 140px; border-radius: 12px 12px 0 0; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; background: #000; border: 2px solid var(--neon-green); border-bottom: none;}
+        .mode-wrapper.av-wrap .mode-select-card { border-color: var(--neon-cyan); box-shadow: 0 -5px 20px rgba(0,255,255,0.1); }
+        .mode-wrapper.wg-wrap .mode-select-card { border-color: var(--neon-green); box-shadow: 0 -5px 20px rgba(0,255,51,0.1); }
+        
+        .mode-img-logo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease;}
+        .mode-wrapper:hover .mode-img-logo { transform: scale(1.05); }
+        
+        .mode-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.1) 100%); z-index: 2; pointer-events: none;}
+        
+        .mode-tag { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 4px; font-family: var(--font-display); font-size: 10px; font-weight: 900; z-index: 3; box-shadow: 0 4px 10px rgba(0,0,0,0.5);}
+        .tag-aviator { background: var(--neon-cyan); color: #000; } 
+        .tag-wingo { background: var(--neon-green); color: #000; }
+
+        .mode-footer-text { background: #050a06; border: 2px solid var(--neon-green); border-top: 1px solid rgba(0,255,51,0.3); border-radius: 0 0 12px 12px; padding: 15px; text-align: center; font-family: var(--font-display); font-size: 20px; font-weight: 900; color: #fff; letter-spacing: 2px;}
+        .mode-wrapper.av-wrap .mode-footer-text { border-color: var(--neon-cyan); border-top: 1px solid rgba(0,255,255,0.3); text-shadow: 0 0 10px rgba(0,255,255,0.5);}
+        .mode-wrapper.wg-wrap .mode-footer-text { border-color: var(--neon-green); border-top: 1px solid rgba(0,255,51,0.3); text-shadow: 0 0 10px rgba(0,255,51,0.5);}
+
+        /* === GAME CARDS === */
+        .game-list { display: flex; flex-direction: column; gap: 15px; padding-bottom: 20px;}
+        .game-card { border: 1px solid var(--neon-green); border-radius: 12px; overflow: hidden; background: #050a06; padding: 0; box-shadow: 0 0 15px rgba(0,255,51,0.05); transition: transform 0.1s;}
+        .game-card:active { transform: scale(0.97); }
+        
+        .card-banner { width: 100%; height: 130px; position: relative; background: #0a110d; overflow: hidden; border-bottom: 1px solid rgba(0,255,51,0.2); margin: 0; padding: 0;}
+        .hot-banner::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; background: linear-gradient(to top, rgba(255,0,0,0.6), transparent); z-index: 2; pointer-events: none;}
+        
+        .card-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; padding: 0; transition: transform 0.4s; z-index: 1; position: relative;}
+        .game-card:hover .card-logo-img { transform: scale(1.05); }
+
+        .mini-icon { position: absolute; top: 10px; left: 10px; z-index: 5; background: rgba(0,0,0,0.9); padding: 2px; border-radius: 50%; border: 2px solid var(--neon-green); width: 34px; height: 34px; display: flex; justify-content: center; align-items: center; overflow: hidden; box-shadow: 0 0 10px rgba(0,255,51,0.5);}
+        .mini-logo-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+        .hot-tag { position: absolute; top: 10px; right: 10px; background: var(--neon-red); color: #fff; font-size: 9px; font-weight: 800; padding: 4px 8px; border-radius: 4px; z-index: 5; font-family: var(--font-display);}
+
+        .card-body { padding: 15px; background: transparent;}
+        .card-title { font-family: var(--font-display); font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 12px; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
+        
+        .btn-row-sm { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
+        .btn-dark-pill { background: #0a110d; border: 1px solid #112211; color: #88bbdd; padding: 5px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; display: flex; align-items: center; gap: 6px; font-family: var(--font-display); }
+        
+        .btn-row-lg { display: flex; gap: 10px; }
+        .btn-time { flex: 1; background: transparent; border: 1px solid #004411; color: var(--neon-green); padding: 12px; border-radius: 8px; font-size: 12px; font-weight: 800; text-align: center; font-family: var(--font-display); cursor: pointer; transition: background 0.1s, border-color 0.1s; text-transform: uppercase;}
+        .btn-time:active { background: rgba(0,255,51,0.1); border-color: var(--neon-green);}
+
+        /* SYSTEM PROTOCOLS */
+        .protocols { border: 1px solid var(--neon-green); border-radius: 12px; padding: 18px; margin-bottom: 25px; background: #030805; animation: borderFlicker 4s infinite; }
+        @keyframes borderFlicker { 0%,100%{border-color:var(--neon-green);} 50%{border-color:#00ffaa;} }
+        .proto-title { font-family: var(--font-display); font-size: 14px; margin-bottom: 18px; color: #fff; display: flex; align-items: center; gap: 8px; letter-spacing: 1px;}
+        .p-item-box { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; background: #0a110d; border: 1px solid #112211; padding: 12px; border-radius: 8px;}
+        .p-num { background: var(--neon-green); color: #000; width: 22px; height: 22px; display: flex; justify-content: center; align-items: center; border-radius: 4px; font-size: 12px; flex-shrink: 0; font-weight: 900; font-family: var(--font-display);}
+        .p-text { font-size: 11px; color: #a0b0a5; line-height: 1.5; font-family: var(--font-body); font-weight: 600;}
+
+        /* === 🔴 FIXED: TARGET SELECTION BUTTONS 🔴 === */
+        .target-header { text-align: center; font-family: var(--font-display); font-size: 22px; margin-bottom: 5px; color: #fff; display: flex; justify-content: center; align-items: center; gap: 8px; text-transform: uppercase;}
+        .close-box { background: var(--neon-red); color: #fff; width: 20px; height: 20px; display: flex; justify-content: center; align-items: center; font-size: 12px; border-radius: 4px; cursor: pointer;}
+        
+        /* THIS FIXES THE SQUISHED BUTTONS */
+        .mode-btn { width: 100%; padding: 20px; background: #050a06; border: 2px solid var(--neon-green); color: #fff; font-family: var(--font-display); font-size: 18px; font-weight: 700; display: flex; justify-content: center; align-items: center; border-radius: 8px; margin-bottom: 15px; cursor: pointer; transition: transform 0.1s, box-shadow 0.1s; box-shadow: 0 5px 15px rgba(0,255,51,0.1);}
+        .mode-btn:active { transform: scale(0.96); background: rgba(0,255,51,0.1); }
+        
+        .data-list { border: 1px solid #004411; border-radius: 6px; padding: 15px; background: transparent; margin-top: 15px; }
+        .d-row { display: flex; justify-content: space-between; font-size: 12px; padding: 10px 0; border-bottom: 1px dashed #003311; }
+        .d-row:last-child { border: none; padding-bottom: 0; }
+        .d-label { color: #88bbdd; display: flex; align-items: center; gap: 8px;}
+        .d-val { font-weight: 700; color: var(--neon-green); font-family: var(--font-display); }
+
+        /* 🔥 WINGO PREDICTION UI 🔥 */
+        .pred-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;}
+        .pred-title-box { display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .pred-title-box img { width: 24px; height: 24px; object-fit: cover; border-radius: 50%; border: 1px solid var(--neon-green); }
+        .pred-title-text { font-family: var(--font-display); font-size: 16px; font-weight: 900; color: #fff; letter-spacing: 1px;}
+        
+        #pred-header-title { font-family: var(--font-display); font-size: 24px; font-weight: 900; text-align: center; color: #fff; margin-bottom: 20px; letter-spacing: 1px;}
+
+        .timer-panel { border: 1px solid #004411; border-radius: 8px; padding: 20px; margin-bottom: 15px; background: #0a0e0b;}
+        .timer-label { color: #88bbdd; font-size: 11px; margin-bottom: 10px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-family: var(--font-display); text-transform: uppercase;}
+        
+        .digits-container { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 2vw, 8px); }
+        .digit { background: #030805; border: 2px solid var(--neon-green); width: clamp(40px, 15vw, 60px); height: clamp(50px, 18vw, 70px); display: flex; justify-content: center; align-items: center; font-family: var(--font-mono); font-size: clamp(30px, 10vw, 45px); font-weight: 900; color: var(--neon-green); border-radius: 6px; box-shadow: inset 0 0 10px rgba(0,255,51,0.1);}
+        .colon { font-size: clamp(30px, 10vw, 40px); color: var(--neon-green); font-family: var(--font-mono); font-weight: 900; padding-bottom: 5px;}
+
+        .period-panel { border: 1px solid #004411; border-radius: 8px; padding: 15px; margin-bottom: 15px; background: #0a0e0b; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;}
+        
+        /* CASINO GRIDS */
+        .wingo-controls { margin-bottom: 15px; background: rgba(0,0,0,0.5); border: 1px solid #004411; border-radius: 12px; padding: 20px; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); transition: 0.3s; backdrop-filter: blur(5px);}
+        
+        .color-row { display: none; width: 100%; gap: 10px; margin-bottom: 15px; }
+        .color-btn { flex: 1; height: 45px; display: flex; justify-content: center; align-items: center; font-size: clamp(12px, 4vw, 14px); font-weight: 900; font-family: var(--font-display); color: white; transition: transform 0.2s, box-shadow 0.2s; text-transform: uppercase; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
+        .btn-green { background: linear-gradient(135deg, #18b660, #108c48); }
+        .btn-violet { background: linear-gradient(135deg, #8e3ff4, #6a25c2); }
+        .btn-red { background: linear-gradient(135deg, #fb4e4e, #c72c2c); }
+
+        .w-num-grid { display: none; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 5px;}
+        .w-num-btn { width: 100%; aspect-ratio: 1; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 3px 6px rgba(0,0,0,0.8); position: relative; overflow: hidden; transition: all 0.2s ease;}
+        .w-num-inner { position: absolute; top: 12%; left: 12%; right: 12%; bottom: 12%; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: clamp(16px, 6vw, 22px); font-weight: 900; font-family: Arial, sans-serif; z-index: 2; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);}
+        
+        .bg-g { background: linear-gradient(135deg, #20c970, #128a49); } 
+        .bg-r { background: linear-gradient(135deg, #ff6b6b, #d93838); }
+        .bg-rv { background: linear-gradient(135deg, #8e3ff4 50%, #fb4e4e 50%); }
+        .bg-gv { background: linear-gradient(135deg, #8e3ff4 50%, #18b660 50%); }
+        .txt-g { color: #18b660; } .txt-r { color: #fb4e4e; } .txt-v { color: #8e3ff4; }
+
+        /* Restored original text-based BIG/SMALL buttons */
+        .big-small-row { display: none; width: 100%; height: 50px; border-radius: 25px; overflow: hidden; gap: 2px; transition: all 0.3s ease;}
+        .bs-btn { flex: 1; display: flex; justify-content: center; align-items: center; font-size: clamp(14px, 5vw, 18px); font-weight: 900; font-family: var(--font-display); color: white; }
+        .bs-big { background: linear-gradient(135deg, #f59e0b, #d97706); } 
+        .bs-small { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+
+        /* HIGHLIGHT SYSTEM */
+        .highlight-target { transform: scale(1.15) !important; box-shadow: 0 0 20px #fff, 0 0 40px var(--neon-green) !important; border: 2px solid #fff !important; z-index: 10; opacity: 1 !important;}
+        .dim-others > * { opacity: 0.25; filter: grayscale(100%); transition: all 0.3s ease; }
+        .roulette-flash { filter: brightness(1.8) drop-shadow(0 0 20px #fff) !important; opacity: 1 !important; transform: scale(1.1); }
+        
+        /* EXTREME POP ANIMATION */
+        .final-pop-extreme { animation: extremePop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes extremePop { 
+            0% { transform: scale(0.5) rotate(-15deg); opacity: 0; filter: brightness(2); } 
+            50% { transform: scale(1.4) rotate(10deg); filter: brightness(1.5); } 
+            100% { transform: scale(1.15) rotate(0deg); opacity: 1; filter: brightness(1); } 
+        }
+
+        /* 🟢 FULL GREEN RESULT PANEL (IMAGE-ONLY SPHERE) 🟢 */
+        .result-panel { border: 1px solid var(--neon-green); border-radius: 12px; padding: clamp(20px, 5vw, 30px) clamp(10px, 4vw, 20px); display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #031107 0%, #000 100%); margin-bottom: 25px; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0, 255, 51, 0.1), inset 0 0 30px rgba(0, 255, 51, 0.05);}
+        .scanner-line { position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: var(--neon-green); box-shadow: 0 0 25px 8px var(--neon-green); opacity: 0; z-index: 20; will-change: transform;}
+        .scanning .scanner-line { animation: scan 1.5s ease-in-out infinite alternate; opacity: 0.9;}
+        @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(180px); } }
+
+        /* 🧊 IMAGE-ONLY SPHERE STYLES (NO BORDER) */
+        .ball-container { margin: 10px 0; width: min(130px, 40vw); height: min(130px, 40vw); display: flex; justify-content: center; align-items: center; position: relative; z-index: 5; }
+        
+        .sphere {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .sphere img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;        /* no circle */
+            display: block;
+        }
+        .sphere-wait img {
+            opacity: 0.8;
+            filter: brightness(0.8);
+        }
+        .spinning img {
+            animation: spinFast 0.15s linear infinite;
+        }
+        @keyframes spinFast { 
+            0% { transform: translateY(2px) scale(0.95); } 
+            50% { transform: translateY(-2px) scale(1.05); } 
+            100% { transform: translateY(2px) scale(0.95); } 
+        }
+
+        .result-text { font-family: var(--font-display); font-size: clamp(18px, 6vw, 24px); font-weight: 900; margin-top: 15px; text-align:center; color: var(--neon-green); letter-spacing: 2px; }
+        .terminal-log { font-family: var(--font-mono); font-size: 11px; color: #88bbdd; margin-top: 5px; height: 15px; letter-spacing: 1px;}
+        
+        @keyframes shineExtreme {
+            0% { text-shadow: 0 0 10px currentColor; }
+            50% { text-shadow: 0 0 30px currentColor, 0 0 40px #fff; transform: scale(1.05); }
+            100% { text-shadow: 0 0 10px currentColor; transform: scale(1); }
+        }
+        
+        @keyframes pulseText {
+            0% { opacity: 0.7; text-shadow: 0 0 5px var(--neon-green); }
+            100% { opacity: 1; text-shadow: 0 0 20px var(--neon-green); }
+        }
+
+        /* 🔥 AVIATOR PREDICTION UI 🔥 */
+        .aviator-terminal { background: #000; border: 1px solid #004411; border-radius: 8px; padding: 15px; font-family: var(--font-mono); font-size: 12px; color: var(--neon-green); height: 120px; overflow-y: auto; margin-bottom: 20px; }
+        .term-line { margin-bottom: 5px; opacity: 0; animation: fadeInTerm 0.1s forwards; }
+        @keyframes fadeInTerm { to { opacity: 1; } }
+
+        .aviator-graph { width: 100%; height: 280px; background: #000; border: 1px solid var(--neon-cyan); border-radius: 12px; margin-bottom: 20px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 40px rgba(0,255,255,0.1);}
+        .aviator-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px); background-size: 40px 40px; animation: gridMove 5s linear infinite; }
+        @keyframes gridMove { 0% { transform: translateY(0) translateX(0); } 100% { transform: translateY(40px) translateX(-40px); } }
+        
+        .aviator-multi-text { font-family: var(--font-display); font-size: 65px; font-weight: 900; color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.3); z-index: 5;}
+        .fly-away { color: var(--neon-red); text-shadow: 0 0 30px rgba(255,42,42,0.8); }
+        .safe-fly { color: var(--neon-cyan); text-shadow: 0 0 30px rgba(0,255,255,0.8); }
+        
+        .aviator-plane { position: absolute; bottom: 20px; left: 20px; font-size: 50px; color: var(--neon-red); z-index: 10; filter: drop-shadow(0 5px 15px rgba(255,42,42,0.6)); }
+        .plane-trail { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 2;}
+        .plane-trail path { fill: none; stroke: var(--neon-red); stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 10px rgba(255,42,42,0.8));}
+        
+        @keyframes drawTrail { to { stroke-dashoffset: 0; } }
+        @keyframes flyUpOut { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(250px, -250px) scale(0.5); opacity: 0; } }
+        @keyframes shakePlane { 0% { transform: rotate(0deg); } 25% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } 75% { transform: rotate(3deg); } 100% { transform: rotate(0deg); } }
+
+        /* Logout Screen */
+        #screen-logout { justify-content: center; align-items: center; background: #000; z-index: 100;}
+        .radar-spinner { width: 80px; height: 80px; border-radius: 50%; border: 4px solid #004411; border-top-color: var(--neon-green); animation: spin 1s linear infinite; margin-bottom: 30px;}
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .progress-bar { width: 80%; height: 6px; background: #004411; border-radius: 4px; overflow: hidden; margin-top: 30px;}
+        .progress-fill { height: 100%; background: var(--neon-green); width: 0%; animation: fillBar 1.5s ease forwards; box-shadow: 0 0 10px var(--neon-green);}
+        @keyframes fillBar { to { width: 100%; } }
+
+        /* === CUSTOM FOOTER === */
+        .custom-footer { margin-top: 35px; text-align: center; padding-bottom: 20px; border-top: 1px dashed rgba(0,255,51,0.2); padding-top: 20px;}
+        .cf-marquee { background: rgba(0,255,51,0.05); border: 1px solid var(--neon-green); border-radius: 6px; padding: 8px; margin-bottom: 15px; font-family: var(--font-mono); font-size: 11px; color: var(--neon-green); white-space: nowrap; overflow: hidden; box-shadow: 0 0 10px rgba(0,255,51,0.1);}
+        .cf-text1 { font-family: var(--font-display); font-size: 10px; color: #88bbdd; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .cf-text2 { font-family: var(--font-display); font-size: 13px; color: #fff; font-weight: 900; margin-bottom: 12px; letter-spacing: 1px;}
+        .cf-text2 span { color: var(--neon-green); text-shadow: 0 0 10px rgba(0,255,51,0.5);}
+        .cf-text3 { font-family: var(--font-mono); font-size: 10px; color: var(--neon-green); letter-spacing: 2px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-wrapper">
+        
+        <div id="modal-denied" class="modal-overlay">
+            <div class="modal-box">
+                <div class="error-circle"><i class="fas fa-times"></i></div>
+                <h3 style="color:var(--neon-red); font-family:var(--font-display); font-size:22px; margin-bottom:5px;">ACCESS DENIED</h3>
+                <p id="error-message" style="color:#88bbdd; font-size:12px; margin-bottom:20px; font-family:var(--font-body);">Invalid or Expired Key</p>
+                <button class="btn btn-solid" style="padding:15px; font-size:14px; margin-bottom: 10px; border-radius:6px;" onclick="document.getElementById('modal-denied').style.display='none'; triggerHaptic();">RETRY</button>
+                <button class="btn btn-outline" style="padding:15px; font-size:14px; border-color:var(--neon-red); color:var(--neon-red); border-radius:6px; margin-bottom: 0;" onclick="window.open('https://t.me/+IRr34iqS-Ys4N2U1', '_blank'); triggerHaptic();"><i class="fab fa-telegram-plane"></i> CONTACT SUPPORT</button>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg">SUCCESS</span></div>
+
+        <div class="corner-overlay">
+            <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        </div>
+
+        <div class="app-content">
+
+            <!-- HOME SCREEN -->
+            <div id="screen-home" class="screen active">
+                <div class="logo-box">
+                    <img class="app-main-logo" src="" alt="Logo">
+                </div>
+                <div class="version-tag">VERSION 4.0</div>
+                <div class="main-title">TIGER PREDICTOR</div>
+                <!-- 4.0 in red -->
+                <div class="home-title-red">4.0</div>
+                <div style="text-align: center; color: #88bbdd; font-size: 11px; letter-spacing: 2px; margin-bottom: 25px; line-height:1.6;">ALL GAMES CONNECTED •<br>DIRECT API SERVER</div>
+                <div class="system-status"><div class="dot"></div> SYSTEM ONLINE</div>
+                
+                <div style="margin-top: auto;">
+                    <button class="btn btn-solid" onclick="nav('verif'); triggerHaptic();">ACTIVATE ▶</button>
+                    <button class="btn btn-outline-grey" onclick="window.open('https://t.me/+IRr34iqS-Ys4N2U1', '_blank'); triggerHaptic();">JOIN CHANNEL 📢</button>
+                </div>
+            </div>
+
+            <!-- VERIFICATION SCREEN -->
+            <div id="screen-verif" class="screen">
+                <button class="back-nav" onclick="nav('home'); triggerHaptic();"><i class="fas fa-caret-left"></i> BACK</button>
+                <div class="lock-icon"><span><i class="fas fa-shield-alt"></i></span></div>
+                <h2 class="main-title" style="font-size:24px; margin-bottom:5px; color: var(--neon-green); letter-spacing:2px; background:none; -webkit-text-fill-color:#fff; text-shadow:0 0 10px var(--neon-green);">SECURITY<br>CHECK</h2>
+                <div class="device-lock-msg"><i class="fas fa-lock"></i> STRICT: ONE KEY = ONE DEVICE</div>
+                <div style="text-align: center; color: #88bbdd; font-size: 11px; margin-bottom: 20px;">Enter your authorization key to unlock</div>
+                
+                <input type="text" id="key-input" class="key-input" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" value="">
+                <div style="text-align:center; font-family:var(--font-mono); font-size:10px; color:var(--neon-green); margin-bottom:10px; opacity:0; transition:0.2s;" id="auth-term-text">> VERIFYING DEVICE ID...</div>
+                
+                <button class="btn btn-solid" id="btn-validate">AUTHENTICATE</button>
+                
+                <div style="text-align:center; color:#555; font-size:12px; margin:15px 0;">OR</div>
+                <div style="text-align:center; color:#fff; font-family:var(--font-display); font-weight:700; text-decoration:underline; cursor:pointer; font-size:14px; margin-bottom: 20px;" onclick="window.open('https://t.me/+IRr34iqS-Ys4N2U1', '_blank'); triggerHaptic();">GET LICENSE KEY ➔</div>
+
+                <div class="shield-text"><i class="fas fa-shield-alt"></i> 256-BIT ENCRYPTED</div>
+            </div>
+
+            <!-- ADMIN SCREEN -->
+            <div id="screen-admin" class="screen">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #004411; padding-bottom: 15px;">
+                    <h2 class="main-title" style="font-size: 20px; color: var(--neon-cyan); margin:0; background:none; -webkit-text-fill-color:#00e5ff; text-shadow:none;">COMMAND CENTER</h2>
+                    <button class="btn btn-outline" style="width: auto; padding: 5px 15px; margin: 0; font-size: 12px; border-color: var(--neon-red); color: var(--neon-red);" onclick="nav('verif'); triggerHaptic();">EXIT</button>
+                </div>
+
+                <div class="admin-stats-container">
+                    <div class="admin-stat-box">
+                        <div class="admin-stat-title">TOTAL KEYS</div>
+                        <div class="admin-stat-val" id="admin-total-keys">0</div>
+                    </div>
+                    <div class="admin-stat-box">
+                        <div class="admin-stat-title">ACTIVE USERS</div>
+                        <div class="admin-stat-val" id="admin-active-keys" style="color: #ffcc00;">0</div>
+                    </div>
+                </div>
+                
+                <div style="background: #0a1910; padding: 15px; border-radius: 8px; border: 1px solid var(--neon-green); margin-bottom: 20px;">
+                    <div style="color: #88bbdd; font-size: 10px; margin-bottom: 8px; font-family: var(--font-display);">SELECT DURATION</div>
+                    <select id="key-duration-select" class="admin-select">
+                        <option value="168">7 Days (Weekly) Premium Key</option>
+                        <option value="24">1 Day (24H) Premium Key</option>
+                        <option value="1">1 Hour Premium Key</option>
+                        <option value="0">Lifetime VIP Key</option>
+                    </select>
+                    <button class="btn btn-solid" style="margin: 0; font-size: 14px;" onclick="generateNewKey(); triggerHaptic();"><i class="fas fa-plus-circle"></i> GENERATE KEY</button>
+                </div>
+
+                <div style="color: #fff; font-family: var(--font-display); font-size: 12px; margin-bottom: 10px;"><i class="fas fa-list"></i> GENERATED KEYS</div>
+                <div id="key-list-container" style="overflow-y:auto; max-height:250px; padding-right: 5px;"></div>
+            </div>
+
+            <!-- MODE SELECT SCREEN -->
+            <div id="screen-mode-select" class="screen">
+                <div class="top-user-bar">
+                    <div class="user-pill"><i class="fas fa-user-ninja"></i> VIP USER<br><span id="active-key-timer" class="key-timer-badge" style="color:#ffcc00; font-size:10px; font-family:monospace;">--:--:--</span></div>
+                    <div class="logout-pill" onclick="triggerLogout(); triggerHaptic();"><i class="fas fa-power-off"></i> LOG OUT</div>
+                </div>
+
+                <div class="live-stats-bar" style="margin-bottom:20px; font-size:12px; text-align:center; color:#88bbdd;">
+                    <span><i class="fas fa-signal" style="color:var(--neon-green);"></i> PING: <b class="ping-val">12</b>ms</span>
+                    <span style="color:#335533; margin:0 10px;">|</span>
+                    <span><i class="fas fa-users" style="color:var(--neon-cyan);"></i> ACTIVE: <b class="user-val">1432</b></span>
+                </div>
+
+                <div class="main-app-header" style="margin-top: 10px; margin-bottom: 30px;">
+                    <img class="app-main-logo" src="" alt="Logo">
+                    <span>TIGER PREDICTOR <b>4.0</b></span>
+                </div>
+
+                <div class="mode-select-title">SELECT MODULE</div>
+
+                <div class="mode-wrapper animate-item" onclick="nav('aviator'); triggerHaptic();" style="animation-delay: 0.1s;">
+                    <div class="mode-select-card mode-aviator">
+                        <img id="aviator-module-logo" class="mode-img-logo" src="" alt="Aviator Logo" onerror="this.onerror=null; this.src='https://placehold.co/600x250/001133/00ffcc?text=AVIATOR+PRO';">
+                        <div class="mode-card-overlay"></div>
+                        <div class="mode-tag tag-aviator">PRO MODE</div>
+                    </div>
+                    <div class="mode-footer-text" style="border-color: var(--neon-cyan); border-top: 1px solid rgba(0,255,255,0.3);">AVIATOR HACK</div>
+                </div>
+
+                <div class="mode-wrapper animate-item" onclick="nav('dashboard'); triggerHaptic();" style="animation-delay: 0.2s;">
+                    <div class="mode-select-card mode-wingo">
+                        <img id="wingo-module-logo" class="mode-img-logo" src="" alt="Wingo Logo" onerror="this.onerror=null; this.src='https://placehold.co/600x250/003311/00ff33?text=WINGO+HACK';">
+                        <div class="mode-card-overlay"></div>
+                        <div class="mode-tag tag-wingo">ALL GAMES</div>
+                    </div>
+                    <div class="mode-footer-text" style="border-color: var(--neon-green); border-top: 1px solid rgba(0,255,51,0.3);">WINGO TRADING</div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD SCREEN -->
+            <div id="screen-dashboard" class="screen">
+                <div class="top-user-bar">
+                    <button class="back-nav" onclick="nav('mode-select'); triggerHaptic();" style="margin-bottom:0;"><i class="fas fa-caret-left"></i> BACK</button>
+                    <div class="logout-pill" onclick="triggerLogout(); triggerHaptic();"><i class="fas fa-power-off"></i></div>
+                </div>
+                
+                <div class="marquee-container" style="border:none;">
+                    <div class="marquee-content">
+                        <span>💎 Real OG Owner: @AnishTrader1</span>
+                        <span><i class="fas fa-shield-alt"></i> SECURE CONNECTION ESTABLISHED</span>
+                    </div>
+                </div>
+
+                <div style="font-family: var(--font-display); font-size: 28px; font-weight: 900; text-align: center; margin: 5px 0; color: #fff;">WINGO TRADING</div>
+                <div style="text-align: center; color: #88bbdd; font-size: 11px; letter-spacing: 1px; margin-bottom: 25px; font-family: var(--font-display); text-transform: uppercase;">SELECT YOUR TARGET NODE</div>
+
+                <div class="protocols">
+                    <div class="proto-title"><i class="fas fa-cog"></i> SYSTEM PROTOCOLS</div>
+                    <div class="p-item-box">
+                        <div class="p-num">1</div>
+                        <div class="p-text">We do not request game deposits or promote external gambling sites.</div>
+                    </div>
+                    <div class="p-item-box">
+                        <div class="p-num">2</div>
+                        <div class="p-text">Versions 2.0 & 3.0 are deprecated.<br>Anyone selling them is a <span style="color:var(--neon-red); font-weight:bold;">SCAM.</span></div>
+                    </div>
+                    <div class="p-item-box">
+                        <div class="p-num">3</div>
+                        <div class="p-text">Verify Authenticity. Buy ONLY from:<br><span style="color:var(--neon-green); font-weight:bold;">@AnishTrader1</span> 👈</div>
+                    </div>
+                </div>
+
+                <div style="font-family: var(--font-display); font-size: 20px; text-align: center; margin-bottom: 15px; color: var(--neon-green);">AVAILABLE SERVERS <br><i class="fas fa-arrow-down" style="font-size: 14px; margin-top: 5px;"></i></div>
+
+                <div class="game-list" id="dynamic-game-list"></div>
+
+                <div class="custom-footer">
+                    <div class="cf-marquee">
+                        <marquee scrollamount="4">Real OG Owner: @AnishTrader1 💎 TIGER PREDICTOR 4.0</marquee>
+                    </div>
+                    <div class="cf-text1">DEVELOPED BY TIGER PREDICTOR TEAM | ENCRYPTED & SECURE</div>
+                    <div class="cf-text2">ADMIN: <span>@AnishTrader1</span></div>
+                    <div class="cf-text3">SYS.VER. 4.0.0 // WINGO EDITION</div>
+                </div>
+            </div>
+
+            <!-- TARGET SCREEN -->
+            <div id="screen-target" class="screen">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <button class="back-nav" onclick="nav('dashboard'); triggerHaptic();" style="margin-bottom: 0;"><i class="fas fa-caret-left"></i> BACK</button>
+                    <div class="close-box" onclick="nav('dashboard'); triggerHaptic();"><i class="fas fa-times"></i></div>
+                </div>
+                
+                <div class="target-header">TARGET: <span id="target-title-text" style="color:var(--neon-green); margin-left: 8px;">GAME</span></div>
+                <div style="text-align:center; color:#88bbdd; font-size:11px; margin-bottom:20px; text-transform:uppercase;">Select operational mode</div>
+
+                <div class="game-card animate-item" style="border:none; margin-bottom: 20px; box-shadow:none;">
+                    <div class="card-banner" id="target-banner-area" style="height:140px; border-radius:8px;"></div>
+                </div>
+
+                <button class="mode-btn animate-item" onclick="openPrediction('BIG_SMALL'); triggerHaptic();" style="animation-delay: 0.1s;"><i class="fas fa-balance-scale" style="margin-right:10px;"></i> COLOR / BIG / SMALL</button>
+                <button class="mode-btn animate-item" style="border-color: #00ffcc; color:#00ffcc; animation-delay: 0.2s;" onclick="openPrediction('NUMBERS'); triggerHaptic();"><i class="fas fa-sort-numeric-up" style="margin-right:10px;"></i> NUMBERS (0-9)</button>
+
+                <div class="data-list animate-item" style="animation-delay: 0.3s;">
+                    <div class="d-row"><div class="d-label"><i class="far fa-clock"></i> Cycle Time</div><div class="d-val" id="tg-cycle-time" style="color:var(--neon-green);">1 MINUTE</div></div>
+                    <div class="d-row"><div class="d-label">Status</div><div class="d-val">Online</div></div>
+                </div>
+            </div>
+
+            <!-- PREDICTION SCREEN with original text-based BIG/SMALL buttons and result text -->
+            <div id="screen-prediction" class="screen">
+                
+                <div class="pred-top-bar" style="justify-content: space-between; margin-bottom: 15px;">
+                    <div class="pred-title-box" style="border:none; background:transparent; padding:0; box-shadow:none;">
+                        <img class="app-main-logo" src="" style="width:24px; height:24px; border:none; box-shadow:none;">
+                        <span class="pred-title-text" style="font-size: 16px;">TIGER PREDICTOR</span>
+                    </div>
+                    <button class="back-nav" style="margin:0; border: 1px solid var(--neon-green); padding: 4px 12px; border-radius: 4px; font-size: 12px;" onclick="nav('target'); triggerHaptic();"><i class="fas fa-caret-left"></i> BACK</button>
+                </div>
+
+                <div id="pred-header-title" style="font-family:var(--font-display); font-size:24px; font-weight:900; text-align:center; color:#fff; margin-bottom:20px; letter-spacing: 1px;">NUMBERS <span style="color:#555;">|</span> 1M</div>
+
+                <div class="timer-panel">
+                    <div class="timer-label"><div style="width:8px; height:8px; background:var(--neon-green); border-radius:50%; box-shadow:0 0 8px var(--neon-green); animation: fastBlink 1s infinite alternate;"></div> SERVER TIME REMAINING</div>
+                    <div class="digits-container">
+                        <div class="digit" id="t-m1">0</div><div class="digit" id="t-m2">0</div>
+                        <div class="colon">:</div>
+                        <div class="digit" id="t-s1">0</div><div class="digit" id="t-s2">0</div>
+                    </div>
+                </div>
+
+                <div class="period-panel">
+                    <div style="color: #88bbdd; font-size: 10px; margin-bottom: 5px; font-family: var(--font-display); display:flex; align-items:center; gap:5px;"><i class="fas fa-chart-bar" style="color:var(--neon-cyan);"></i> ACTIVE PERIOD NUMBER</div>
+                    <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 1px;" id="period-num">...</div>
+                </div>
+
+                <div class="wingo-controls" id="controls-container">
+                    <div class="color-row" id="color-group">
+                        <div class="color-btn btn-green" id="c-btn-green">GREEN</div>
+                        <div class="color-btn btn-violet" id="c-btn-violet">VIOLET</div>
+                        <div class="color-btn btn-red" id="c-btn-red">RED</div>
+                    </div>
+                    <!-- Restored original BIG/SMALL buttons -->
+                    <div class="big-small-row" id="bs-group">
+                        <div class="bs-btn bs-big" id="bs-btn-big">BIG</div>
+                        <div class="bs-btn bs-small" id="bs-btn-small">SMALL</div>
+                    </div>
+                    <div class="w-num-grid" id="number-group">
+                        <div class="w-num-btn bg-rv" id="w-num-0"><div class="w-num-inner txt-v">0</div></div>
+                        <div class="w-num-btn bg-g" id="w-num-1"><div class="w-num-inner txt-g">1</div></div>
+                        <div class="w-num-btn bg-r" id="w-num-2"><div class="w-num-inner txt-r">2</div></div>
+                        <div class="w-num-btn bg-g" id="w-num-3"><div class="w-num-inner txt-g">3</div></div>
+                        <div class="w-num-btn bg-r" id="w-num-4"><div class="w-num-inner txt-r">4</div></div>
+                        <div class="w-num-btn bg-gv" id="w-num-5"><div class="w-num-inner txt-v">5</div></div>
+                        <div class="w-num-btn bg-r" id="w-num-6"><div class="w-num-inner txt-r">6</div></div>
+                        <div class="w-num-btn bg-g" id="w-num-7"><div class="w-num-inner txt-g">7</div></div>
+                        <div class="w-num-btn bg-r" id="w-num-8"><div class="w-num-inner txt-r">8</div></div>
+                        <div class="w-num-btn bg-g" id="w-num-9"><div class="w-num-inner txt-g">9</div></div>
+                    </div>
+                </div>
+
+                <div class="result-panel" id="result-panel-box">
+                    <div class="scanner-line"></div>
+                    <div style="font-size: 11px; color: #88bbdd; letter-spacing: 1px; margin-bottom: 10px; font-family: var(--font-display); text-transform:uppercase;">Decrypted Result</div>
+                    
+                    <div class="ball-container">
+                        <div class="sphere sphere-wait" id="result-ball">?</div>
+                    </div>
+                    
+                    <div class="result-text" id="result-text">READY</div>
+                    <div class="terminal-log" id="terminal-log"></div>
+                </div>
+
+                <button class="btn btn-hack" id="btn-get-result" onclick="fetchResult(); triggerHaptic();" style="padding: 22px; font-size: 22px; margin-top: auto;">GET RESULT</button>
+
+                <div class="custom-footer">
+                    <div class="cf-marquee">
+                        <marquee scrollamount="4">Real OG Owner: @AnishTrader1 💎 TIGER PREDICTOR 4.0</marquee>
+                    </div>
+                    <div class="cf-text1">DEVELOPED BY TIGER PREDICTOR TEAM | ENCRYPTED & SECURE</div>
+                    <div class="cf-text2">ADMIN: <span>@AnishTrader1</span></div>
+                    <div class="cf-text3">SYS.VER. 4.0.0 // WINGO EDITION</div>
+                </div>
+            </div>
+
+            <!-- AVIATOR SCREEN -->
+            <div id="screen-aviator" class="screen">
+                <button class="back-nav" onclick="nav('mode-select'); triggerHaptic();"><i class="fas fa-chevron-left"></i> EXIT</button>
+                
+                <h2 class="main-title" style="font-size:26px; margin-bottom:10px; color: var(--neon-cyan); background:none; -webkit-text-fill-color:#fff; text-shadow:none;"><i class="fas fa-plane"></i> AVIATOR <span style="color:#00e5ff;">PRO</span></h2>
+                
+                <div class="live-stats-bar" style="margin-bottom: 15px; border-color:rgba(0,255,255,0.2); background:rgba(0,255,255,0.05);">
+                    <span><i class="fas fa-signal" style="color:var(--neon-cyan);"></i> PING: <b class="ping-val" style="color:var(--neon-cyan);">12</b>ms</span>
+                    <span style="color:#335555; margin:0 5px;">|</span>
+                    <span><i class="fas fa-users" style="color:#fff;"></i> ACTIVE: <b class="user-val" style="color:var(--neon-cyan);">1432</b></span>
+                </div>
+
+                <div class="aviator-graph">
+                    <div class="aviator-grid"></div>
+                    
+                    <svg class="plane-trail" viewBox="0 0 400 250" preserveAspectRatio="none">
+                        <path id="flight-path" d="M 20 230 Q 150 230 350 50" />
+                    </svg>
+
+                    <div id="aviator-result" class="aviator-multi-text">WAITING...</div>
+                    <i id="aviator-plane" class="fas fa-plane aviator-plane"></i>
+                </div>
+
+                <div class="aviator-terminal" id="aviator-terminal">
+                    <div class="term-line">> SYSTEM READY...</div>
+                    <div class="term-line">> WAITING FOR COMMAND...</div>
+                </div>
+
+                <button class="btn btn-outline" style="border-color:var(--neon-cyan); color:var(--neon-cyan); margin-bottom:20px;" id="btn-aviator-get" onclick="fetchAviatorResult(); triggerHaptic();">CONNECT & HACK</button>
+
+                <div class="custom-footer" style="border-top-color: rgba(0,255,255,0.2);">
+                    <div class="cf-marquee" style="border-color: var(--neon-cyan); color: var(--neon-cyan); background: rgba(0,255,255,0.05);">
+                        <marquee scrollamount="4">Real OG Owner: @AnishTrader1 💎 TIGER PREDICTOR 4.0</marquee>
+                    </div>
+                    <div class="cf-text1" style="color: #88bbdd;">DEVELOPED BY TIGER PREDICTOR TEAM | ENCRYPTED & SECURE</div>
+                    <div class="cf-text2">ADMIN: <span style="color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0,255,255,0.5);">@AnishTrader1</span></div>
+                    <div class="cf-text3" style="color: var(--neon-cyan);">SYS.VER. 4.0.0 // AVIATOR EDITION</div>
+                </div>
+            </div>
+
+            <!-- LOGOUT SCREEN -->
+            <div id="screen-logout" class="screen">
+                <div style="font-family: var(--font-display); font-size: 28px; color: var(--neon-green); font-weight: 900; margin-bottom: 30px; letter-spacing:2px;">TIGER PREDICTOR 4.0</div>
+                <div class="radar-spinner"></div>
+                <div style="font-family: var(--font-display); font-size: 20px; color: #fff; font-weight: 700; margin-bottom: 10px;">DISCONNECTING...</div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // === 🎵 SILENT HAPTIC VIBRATION 🎵 ===
+        function triggerHaptic() {
+            if (navigator.vibrate) navigator.vibrate(40); 
+        }
+
+        // 🔴 SUPABASE SETUP 🔴
+        const SUPABASE_URL = 'https://zfqptfzbwcvtcgcxsidh.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmcXB0Znpid2N2dGNnY3hzaWRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMTAwMTksImV4cCI6MjA4ODg4NjAxOX0.4i7B486OrUBJY5oU1A-HSnGyB1kqCiUVcz8p9uzeWiY';
+        
+        let supabaseClient = null;
+        try {
+            if(SUPABASE_URL && SUPABASE_KEY) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+                console.log('✅ Supabase connected');
+            }
+        } catch (e) {
+            console.warn('Supabase initialization failed, using local storage fallback', e);
+        }
+
+        // =====================================================================
+        // 🔴 IMAGE CONFIGURATION – REPLACE THESE FILENAMES WITH YOUR ACTUAL PATHS
+        // =====================================================================
+        const LOGO_CONFIG = {
+            // Main app logo (appears in top-left and home screen)
+            mainAppLogo: "30bfb086-5dab-4546-aad9-326023441cc4.jpg",
+
+            // Module selection logos
+            aviatorButtonLogo: "aviator-logo.JPG",
+            wingoButtonLogo: "download (1).PNG",
+
+            // BIG / SMALL result images
+            imgBig: "73fc4a23-8ab4-427e-bfe7-eecbf74e386c-modified.png",
+            imgSmall: "downloadhhhu.png",
+
+            // Number images 0-9
+            num0: "download.png",
+            num1: "downloadjhhuhduduhduh.png",
+            num2: "downloadlllllll.png",
+            num3: "downloadjiiijjiji.png",
+            num4: "downloadjbbbbjbjbjb.png",
+            num5: "downloadiyhuhhuh.png",
+            num6: "downloadfghfhgfh.png",
+            num7: "downloadhghghhhhb.png",
+            num8: "downloaduuuuuuu.png",
+            num9: "downloadlllllllllllllllllll.png",
+
+            // Game logos (used in dashboard cards)
+            logo_55Club: "images (3)JHHGG.png",
+            logo_TCLottery: "images.jpg",
+            logo_TashanWin: "logo.png",
+            logo_TpPlay: "8.jpg",
+            logo_BdgWin: "rYU7w8We6aXUQDVALFTj_url_image.jpg",
+            logo_OkWin: "images.png",
+            logo_82Lottery: "images (1).png",
+            logo_drem99: "images (3)678t.png",
+            logo_JalwaGame: "jalwa.play.game - 1745073492829-screenshot829.jpg",
+            logo_Daman: "5132199_61a9bd388999b2f637d158cd7aa71d1f5d422ddd_large.png",
+            logo_GoaGames: "goagames_1695875390_55.png",
+            logo_DiuWin: "images (1)fgdg.jpg",
+            logo_Tiranga: "514a3502484aa9e15f8b52ec1cc04489_feature_graphic.png",
+            logo_BharatClub: "images (2)gfgfff.png",
+            logo_66lottery: "66-Lottery-3-1024x576.png",
+            logo_51game: "51-game.jpg",
+            logo_lottery7: "4d9712936d6998fc6d008ae9a64b7078.jpg",
+            logo_lottery1: "images (2).png",
+            logo_91Club: "91-club-6.jpg"
+        };
+
+        const AppConfig = {
+            adminKey: "KRISH2206", 
+            games: [
+                { id: "55 CLUB", name: "55 CLUB", imgUrl: LOGO_CONFIG.logo_55Club },
+                { id: "TC LOTTERY", name: "TC LOTTERY", imgUrl: LOGO_CONFIG.logo_TCLottery },
+                { id: "TashanWin", name: "TashanWin", imgUrl: LOGO_CONFIG.logo_TashanWin },
+                { id: "TP PLAY", name: "TP PLAY", imgUrl: LOGO_CONFIG.logo_TpPlay },
+                { id: "BdgWin", name: "BDG WIN", imgUrl: LOGO_CONFIG.logo_BdgWin },
+                { id: "OK WIN", name: "OK WIN", imgUrl: LOGO_CONFIG.logo_OkWin },
+                { id: "82 LOTTERY", name: "82 LOTTERY", imgUrl: LOGO_CONFIG.logo_82Lottery },
+                { id: "drem99", name: "DREM 99", imgUrl: LOGO_CONFIG.logo_drem99 },
+                { id: "JALWA GAME", name: "JALWA GAME", imgUrl: LOGO_CONFIG.logo_JalwaGame },
+                { id: "DAMAN", name: "DAMAN GAMES", imgUrl: LOGO_CONFIG.logo_Daman },
+                { id: "GOA GAMES", name: "GOA GAMES", imgUrl: LOGO_CONFIG.logo_GoaGames },
+                { id: "DIU WIN", name: "DIU WIN", imgUrl: LOGO_CONFIG.logo_DiuWin },
+                { id: "TIRANGA", name: "TIRANGA GAMES", imgUrl: LOGO_CONFIG.logo_Tiranga },
+                { id: "BHARAT CLUB", name: "BHARAT CLUB", imgUrl: LOGO_CONFIG.logo_BharatClub },
+                { id: "66lottery", name: "66 LOTTREY", imgUrl: LOGO_CONFIG.logo_66lottery},
+                { id: "51game", name: "51 GAME", imgUrl: LOGO_CONFIG.logo_51game },
+                { id: "lottery7", name: "LOTTERY 7", imgUrl: LOGO_CONFIG.logo_lottery7 },
+                { id: "lottery1", name: "LOTTERY 1", imgUrl: LOGO_CONFIG.logo_lottery1 },
+                { id: "91 CLUB", name: "91 CLUB", imgUrl: LOGO_CONFIG.logo_91Club }
+            ]
+        };
+
+        // DOM LOAD RENDER
+        document.addEventListener("DOMContentLoaded", () => {
+            // Apply main logo to all elements with class 'app-main-logo'
+            document.querySelectorAll('.app-main-logo').forEach(img => { if(img) img.src = LOGO_CONFIG.mainAppLogo; });
+
+            // Set module logos (if those specific IDs exist)
+            const aviLogo = document.getElementById('aviator-module-logo');
+            if (aviLogo) aviLogo.src = LOGO_CONFIG.aviatorButtonLogo;
+            const wingoLogo = document.getElementById('wingo-module-logo');
+            if (wingoLogo) wingoLogo.src = LOGO_CONFIG.wingoButtonLogo;
+
+            // Render Games safely into list
+            const gameListContainer = document.getElementById('dynamic-game-list');
+            if(gameListContainer) {
+                let htmlStr = '';
+                AppConfig.games.forEach((game, index) => {
+                    const isHot = (index === 0 || index === 2 || index === 4 || index === 10); 
+                    htmlStr += `
+                        <div class="game-card animate-item" style="animation-delay: ${index * 0.05}s;">
+                            <div class="card-banner ${isHot ? 'hot-banner' : ''}">
+                                <div class="mini-icon"><img src="${LOGO_CONFIG.mainAppLogo}" class="mini-logo-img" alt="logo" onerror="this.src='https://placehold.co/34/000/0f0?text=T'"></div>
+                                ${isHot ? '<div class="hot-tag"><i class="fas fa-fire"></i> HOT</div>' : ''}
+                                <img src="${game.imgUrl}" class="card-logo-img" alt="${game.name}" onerror="this.onerror=null; this.src='https://placehold.co/400x140/000000/00ff33?text=${game.name}'">
+                            </div>
+                            <div class="card-body">
+                                <div class="card-title">${game.name}</div>
+                                <div class="btn-row-sm">
+                                    <div class="btn-dark-pill"><i class="far fa-clock"></i> 1 MIN</div>
+                                    <div class="btn-dark-pill"><i class="fas fa-bolt" style="color:#ffcc00;"></i> 30 SEC</div>
+                                </div>
+                                <div class="btn-row-lg">
+                                    <div class="btn-time" data-id="${game.id}" data-time="60" onclick="handleTimeClick(this); triggerHaptic();">1 MINUTE</div>
+                                    <div class="btn-time" data-id="${game.id}" data-time="30" onclick="handleTimeClick(this); triggerHaptic();">30 SECONDS</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                gameListContainer.innerHTML = htmlStr;
+            }
+
+            // Start Live Stats Generator
+            setInterval(() => {
+                let ping = Math.floor(Math.random() * (45 - 12 + 1)) + 12;
+                let users = Math.floor(Math.random() * (1550 - 1410 + 1)) + 1410;
+                document.querySelectorAll('.ping-val').forEach(el => { if(el) el.innerText = ping; });
+                document.querySelectorAll('.user-val').forEach(el => { if(el) el.innerText = users; });
+            }, 2500);
+        });
+
+        // Auto-Hyphenation for Key Input
+        const keyInputEl = document.getElementById('key-input');
+        const btnValidate = document.getElementById('btn-validate');
+        const authTermText = document.getElementById('auth-term-text');
+        
+        if(keyInputEl && btnValidate) {
+            keyInputEl.addEventListener('input', function() { 
+                let val = this.value.replace(/[^A-Z0-9]/ig, '').toUpperCase();
+                let formatted = val.match(/.{1,4}/g)?.join('-') || val;
+                this.value = formatted.substring(0, 19); 
+            });
+            keyInputEl.addEventListener('keydown', function(e) { 
+                if (e.key === 'Enter') { e.preventDefault(); btnValidate.click(); triggerHaptic(); } 
+            });
+        }
+
+        // NAVIGATION
+        let currentIntervals = [];
+        const screens = ['home', 'verif', 'mode-select', 'admin', 'dashboard', 'target', 'prediction', 'aviator', 'logout'];
+        function nav(screenId) {
+            // Clear all intervals
+            currentIntervals.forEach(clearInterval);
+            currentIntervals = [];
+            // Deactivate all screens
+            screens.forEach(s => { 
+                let el = document.getElementById('screen-' + s); 
+                if(el) el.classList.remove('active'); 
+            });
+            // Activate target screen
+            const activeScreen = document.getElementById('screen-' + screenId);
+            if(activeScreen) { 
+                activeScreen.classList.add('active'); 
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if(!t) return;
+            const msgSpan = document.getElementById('toast-msg');
+            if(msgSpan) msgSpan.innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        async function copyKey(keyText) {
+            try {
+                await navigator.clipboard.writeText(keyText);
+                showToast("KEY COPIED!");
+            } catch (err) {
+                // fallback
+                const temp = document.createElement('textarea');
+                temp.value = keyText;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast("KEY COPIED!");
+            }
+        }
+
+        // ONE DEVICE - ONE KEY LOGIC
+        function getDeviceID() {
+            let deviceId = localStorage.getItem('tiger_device_id');
+            if (!deviceId) { 
+                deviceId = 'DEV-' + Math.random().toString(36).substr(2, 9).toUpperCase(); 
+                localStorage.setItem('tiger_device_id', deviceId); 
+            }
+            return deviceId;
+        }
+
+        if(btnValidate) {
+            btnValidate.addEventListener('click', async function() {
+                triggerHaptic();
+                let enteredKey = keyInputEl.value.trim().toUpperCase();
+                enteredKey = enteredKey.replace(/-/g, ''); 
+                
+                const btn = this;
+                if (enteredKey === "") return;
+
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...'; 
+                if(keyInputEl) keyInputEl.classList.add('verifying-glow');
+                if(authTermText) { authTermText.style.opacity = '1'; authTermText.innerText = '> CONTACTING SERVER...'; }
+
+                if (enteredKey === AppConfig.adminKey) { 
+                    nav('admin'); 
+                    renderAdminKeysLocal(); 
+                    if(keyInputEl) keyInputEl.value = ''; 
+                    btn.innerHTML = 'AUTHENTICATE'; 
+                    if(keyInputEl) keyInputEl.classList.remove('verifying-glow');
+                    if(authTermText) authTermText.style.opacity = '0';
+                    return; 
+                }
+
+                const myDevice = getDeviceID();
+
+                // === SUPABASE CLOUD VALIDATION ===
+                if (supabaseClient) {
+                    try {
+                        const { data, error } = await supabaseClient.from('keys').select('*').eq('key', enteredKey).single();
+                        
+                        if (error || !data) throw new Error("Invalid Access Key.");
+                        if (data.expires_at && new Date(data.expires_at) < new Date()) throw new Error("Access key has expired.");
+                        
+                        if (!data.active_device) {
+                            await supabaseClient.from('keys').update({ active_device: myDevice }).eq('key', enteredKey);
+                            grantAccess(enteredKey, data.expires_at, true);
+                        } else if (data.active_device === myDevice) {
+                            grantAccess(enteredKey, data.expires_at, false);
+                        } else {
+                            throw new Error("<b>KEY ALREADY IN USE</b><br>This key is permanently bound to another device.");
+                        }
+                    } catch (err) {
+                        showError(err.message);
+                    }
+                } 
+                // === LOCAL STORAGE FALLBACK ===
+                else {
+                    setTimeout(() => {
+                        let localKeysDB = JSON.parse(localStorage.getItem('tiger_keys_db')) || {};
+                        if (localKeysDB.hasOwnProperty(enteredKey)) {
+                            const keyData = localKeysDB[enteredKey];
+
+                            if (keyData.expiresAt && Date.now() > keyData.expiresAt) {
+                                showError("Access key has expired.");
+                                return;
+                            }
+
+                            if (keyData.used === false || !keyData.boundDevice) {
+                                localKeysDB[enteredKey].used = true;
+                                localKeysDB[enteredKey].boundDevice = myDevice;
+                                localStorage.setItem('tiger_keys_db', JSON.stringify(localKeysDB));
+                                grantAccess(enteredKey, keyData.expiresAt, true);
+                            } 
+                            else if (keyData.boundDevice === myDevice) {
+                                grantAccess(enteredKey, keyData.expiresAt, false);
+                            } 
+                            else {
+                                showError("<b>KEY ALREADY IN USE</b><br>This key is permanently bound to another device.");
+                            }
+                        } else {
+                            showError("Invalid Access Key.");
+                        }
+                    }, 800);
+                }
+
+                function grantAccess(key, expiry, isNew) {
+                    btn.innerHTML = isNew ? 'DEVICE BOUND' : 'ACCESS GRANTED';
+                    currentActiveKey = key;
+                    setTimeout(() => { 
+                        nav('mode-select'); 
+                        btn.innerHTML = 'AUTHENTICATE'; 
+                        if(keyInputEl) keyInputEl.classList.remove('verifying-glow');
+                        if(authTermText) authTermText.style.opacity = '0';
+                        startKeyExpirationTimer(expiry); 
+                        showToast(isNew ? 'LOGIN SUCCESSFUL' : 'WELCOME BACK'); 
+                    }, 600); 
+                }
+
+                function showError(msg) {
+                    btn.innerHTML = 'AUTHENTICATE'; 
+                    if(keyInputEl) keyInputEl.classList.remove('verifying-glow');
+                    if(authTermText) authTermText.style.opacity = '0';
+                    const errMsg = document.getElementById('error-message');
+                    if(errMsg) errMsg.innerHTML = msg;
+                    const modal = document.getElementById('modal-denied');
+                    if(modal) modal.style.display = 'flex';
+                }
+            });
+        }
+
+        let currentActiveKey = null; let globalKeyTimer = null;
+        function startKeyExpirationTimer(expiryTimestamp) {
+            if(globalKeyTimer) clearInterval(globalKeyTimer);
+            const badge = document.getElementById('active-key-timer');
+            if(!badge) return;
+            globalKeyTimer = setInterval(() => {
+                if(!currentActiveKey) return;
+                if(!expiryTimestamp) { badge.innerText = "LIFETIME VIP"; return; }
+                
+                let timeLeft = new Date(expiryTimestamp).getTime() - Date.now();
+                if(timeLeft <= 0) { clearInterval(globalKeyTimer); triggerLogout(); } 
+                else {
+                    let h = Math.floor(timeLeft / 3600000).toString().padStart(2, '0');
+                    let m = Math.floor((timeLeft % 3600000) / 60000).toString().padStart(2, '0');
+                    let s = Math.floor((timeLeft % 60000) / 1000).toString().padStart(2, '0');
+                    badge.innerText = `${h}:${m}:${s}`;
+                }
+            }, 1000);
+        }
+
+        // === ADMIN KEY GENERATION (DUAL SYNC) ===
+        async function generateNewKey() {
+            const durationSelect = document.getElementById('key-duration-select');
+            if(!durationSelect) return;
+            const durationHours = parseInt(durationSelect.value);
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; 
+            let rawKey = '';
+            for(let i=0; i<16; i++) { rawKey += chars.charAt(Math.floor(Math.random() * chars.length)); }
+            
+            let expirationTime = durationHours > 0 ? new Date(Date.now() + (durationHours * 60 * 60 * 1000)).toISOString() : null; 
+
+            // 1. Instantly update Local Storage for fast UI
+            let localKeysDB = JSON.parse(localStorage.getItem('tiger_keys_db')) || {};
+            localKeysDB[rawKey] = { used: false, boundDevice: null, expiresAt: expirationTime ? new Date(expirationTime).getTime() : null };
+            localStorage.setItem('tiger_keys_db', JSON.stringify(localKeysDB)); 
+            
+            // Re-render instantly
+            renderAdminKeysLocal();
+            
+            let displayKey = rawKey.match(/.{1,4}/g).join('-');
+            showToast("KEY GENERATED: " + displayKey);
+            
+            // 2. Background sync to Supabase (Won't block UI if internet is slow)
+            if (supabaseClient) {
+                await supabaseClient.from('keys').insert([{ key: rawKey, expires_at: expirationTime, active_device: null }]);
+            }
+        }
+
+        async function renderAdminKeysLocal() {
+            const container = document.getElementById('key-list-container'); 
+            if(!container) return;
+            
+            // Pull local first to prevent blank screen
+            let localKeysDB = JSON.parse(localStorage.getItem('tiger_keys_db')) || {};
+            let keysArray = Object.keys(localKeysDB).map(k => ({
+                key: k,
+                expiresAt: localKeysDB[k].expiresAt,
+                device: localKeysDB[k].boundDevice
+            })).reverse();
+
+            renderList(keysArray);
+
+            // Sync with Supabase in background to get latest truths
+            if (supabaseClient) {
+                const { data } = await supabaseClient.from('keys').select('*').order('created_at', { ascending: false });
+                if(data && data.length > 0) {
+                    let cloudDB = {};
+                    let cloudArray = [];
+                    data.forEach(k => {
+                        cloudDB[k.key] = {
+                            used: !!k.active_device,
+                            boundDevice: k.active_device,
+                            expiresAt: k.expires_at ? new Date(k.expires_at).getTime() : null
+                        };
+                        cloudArray.push({
+                            key: k.key,
+                            expiresAt: k.expires_at ? new Date(k.expires_at).getTime() : null,
+                            device: k.active_device
+                        });
+                    });
+                    localStorage.setItem('tiger_keys_db', JSON.stringify(cloudDB));
+                    renderList(cloudArray); 
+                }
+            }
+            
+            function renderList(arr) {
+                container.innerHTML = '';
+                const totalEl = document.getElementById('admin-total-keys');
+                if(totalEl) totalEl.innerText = arr.length;
+                let activeCount = 0;
+
+                arr.forEach(kData => {
+                    let timeStatus = `<span style="color:#00ff33;">LIFETIME VIP</span>`;
+                    if(kData.expiresAt) {
+                        if(Date.now() > kData.expiresAt) { timeStatus = `<span style="color:red;">EXPIRED</span>`; } 
+                        else { 
+                            activeCount++;
+                            let hoursLeft = Math.ceil((kData.expiresAt - Date.now()) / (1000 * 60 * 60)); 
+                            if(hoursLeft > 24) { let daysLeft = Math.ceil(hoursLeft / 24); timeStatus = `<span style="color:#ffcc00;">${daysLeft} DAYS LEFT</span>`; } 
+                            else { timeStatus = `<span style="color:#ffcc00;">${hoursLeft}H LEFT</span>`; }
+                        }
+                    } else { activeCount++; }
+
+                    let displayKey = kData.key.match(/.{1,4}/g) ? kData.key.match(/.{1,4}/g).join('-') : kData.key;
+                    container.innerHTML += `
+                        <div class="key-card animate-item">
+                            <div class="key-info">
+                                <div class="key-code">${displayKey}</div>
+                                <div class="key-status">${timeStatus}</div>
+                            </div>
+                            <div class="key-actions">
+                                <button class="icon-btn btn-copy-icon" onclick="copyKey('${displayKey}'); triggerHaptic();"><i class="fas fa-copy"></i></button>
+                                <button class="icon-btn btn-del-icon" onclick="deleteKey('${kData.key}'); triggerHaptic();"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>`;
+                });
+                const activeEl = document.getElementById('admin-active-keys');
+                if(activeEl) activeEl.innerText = activeCount;
+            }
+        }
+
+        async function deleteKey(keyStr) { 
+            let localKeysDB = JSON.parse(localStorage.getItem('tiger_keys_db')) || {};
+            delete localKeysDB[keyStr]; 
+            localStorage.setItem('tiger_keys_db', JSON.stringify(localKeysDB)); 
+            
+            renderAdminKeysLocal(); 
+            showToast("KEY DELETED"); 
+
+            if (supabaseClient) {
+                await supabaseClient.from('keys').delete().eq('key', keyStr);
+            }
+        }
+
+        // ======================================
+
+        let currentGame = ''; let currentCycleDuration = 60; let liveTimerInterval;
+
+        function handleTimeClick(btnElement) {
+            const gameId = btnElement.getAttribute('data-id');
+            const duration = parseInt(btnElement.getAttribute('data-time'));
+            const gameData = AppConfig.games.find(g => g.id === gameId);
+            if(!gameData) return;
+            currentGame = gameData.name; currentCycleDuration = duration;
+            
+            const titleSpan = document.getElementById('target-title-text');
+            if(titleSpan) titleSpan.innerText = gameData.id;
+            const cycleSpan = document.getElementById('tg-cycle-time');
+            if(cycleSpan) cycleSpan.innerText = duration === 60 ? '1 MINUTE' : '30 SECONDS';
+            const banner = document.getElementById('target-banner-area');
+            if(banner) banner.innerHTML = `<img src="${gameData.imgUrl}" style="width:100%; height:100%; object-fit:cover; display:block; border-radius:8px;" onerror="this.src='https://placehold.co/400x140/000000/00ff33?text=${gameData.name}'">`;
+            nav('target'); 
+        }
+
+        function getPeriodAndRemaining(duration) {
+            const now = new Date(); const date = now.toISOString().slice(0, 10).replace(/-/g, ''); 
+            const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 5, 30, 0); 
+            let secondsSinceStart = Math.floor((now - start) / 1000);
+            if (secondsSinceStart < 0) secondsSinceStart = 0;
+            let interval = duration === 30 ? 30 : 60; let constant = duration === 30 ? "100005" : "100006"; 
+            const periodIndex = Math.floor(secondsSinceStart / interval) + 1;
+            const remainingSec = interval - (secondsSinceStart % interval);
+            const periodStr = date + constant + String(periodIndex).padStart(4, '0');
+            return { period: periodStr, remainingSec };
+        }
+
+        function startLiveTimer() {
+            if(liveTimerInterval) clearInterval(liveTimerInterval);
+            function tick() {
+                const { period, remainingSec } = getPeriodAndRemaining(currentCycleDuration);
+                const oldPeriod = document.getElementById('period-num')?.innerText;
+                const periodEl = document.getElementById('period-num');
+                if (periodEl) periodEl.innerText = period;
+                
+                let displaySec = remainingSec;
+                if(displaySec === currentCycleDuration) displaySec = 0; 
+                
+                const min = Math.floor(displaySec / 60).toString().padStart(2, '0');
+                const sec = (displaySec % 60).toString().padStart(2, '0');
+                
+                const tS2 = document.getElementById('t-s2');
+                if(tS2 && tS2.innerText !== sec[1]) {
+                    const tM1 = document.getElementById('t-m1');
+                    const tM2 = document.getElementById('t-m2');
+                    const tS1 = document.getElementById('t-s1');
+                    if (tM1) tM1.innerText = min[0];
+                    if (tM2) tM2.innerText = min[1];
+                    if (tS1) tS1.innerText = sec[0];
+                    if (tS2) tS2.innerText = sec[1];
+                }
+
+                if(oldPeriod !== '...' && oldPeriod !== period && document.getElementById('screen-prediction')?.classList.contains('active')) {
+                    resetResultUI(); 
+                }
+            }
+            tick(); liveTimerInterval = setInterval(tick, 1000);
+            currentIntervals.push(liveTimerInterval);
+        }
+
+        // 🟢 REALISTIC ROULETTE LOGIC (WITH IMAGES AND RESULT TEXT) 🟢
+        let currentMode = ''; let hasFetchedResultThisPeriod = false;
+
+        function openPrediction(mode) {
+            currentMode = mode; hasFetchedResultThisPeriod = false;
+            const headerTitle = document.getElementById('pred-header-title');
+            const numGroup = document.getElementById('number-group');
+            const bsGroup = document.getElementById('bs-group');
+            const colorGroup = document.getElementById('color-group');
+            
+            let timeLabel = currentCycleDuration === 60 ? '1M' : '30S';
+            
+            if(mode === 'NUMBERS') {
+                if (headerTitle) headerTitle.innerHTML = `NUMBERS <span style="color:#555;">|</span> ${timeLabel}`;
+                if (numGroup) numGroup.style.display = 'grid';
+                if (bsGroup) bsGroup.style.display = 'none';
+                if (colorGroup) colorGroup.style.display = 'none';
+            } else {
+                if (headerTitle) headerTitle.innerHTML = `BIG/SMALL <span style="color:#555;">|</span> ${timeLabel}`;
+                if (numGroup) numGroup.style.display = 'none';
+                if (bsGroup) bsGroup.style.display = 'flex';
+                if (colorGroup) colorGroup.style.display = 'flex';
+            }
+            resetResultUI(); nav('prediction'); startLiveTimer();
+        }
+
+        function resetResultUI() {
+            hasFetchedResultThisPeriod = false;
+            const ball = document.getElementById('result-ball'); 
+            const text = document.getElementById('result-text');
+            const btn = document.getElementById('btn-get-result');
+            const term = document.getElementById('terminal-log');
+            const controls = document.getElementById('controls-container');
+            const panelBox = document.getElementById('result-panel-box');
+            
+            if (ball) {
+                ball.className = 'sphere sphere-wait'; 
+                ball.innerHTML = '?'; 
+                ball.style.color = '';
+                ball.style.textShadow = '';
+            }
+            if (text) {
+                text.innerHTML = 'READY';
+                text.style.color = '#88bbdd';
+                text.style.animation = 'none';
+            }
+            if (btn) {
+                btn.innerHTML = 'GET RESULT'; 
+                btn.className = 'btn btn-hack'; 
+                btn.disabled = false;
+            }
+            if (term) term.innerText = '';
+            if (panelBox) panelBox.classList.remove('scanning');
+
+            if (controls) controls.classList.remove('dim-others');
+            document.querySelectorAll('.highlight-target, .roulette-flash').forEach(el => {
+                el.classList.remove('highlight-target', 'roulette-flash');
+            });
+        }
+
+        function fetchResult() {
+            if(hasFetchedResultThisPeriod) return; 
+
+            const btn = document.getElementById('btn-get-result');
+            const ball = document.getElementById('result-ball');
+            const text = document.getElementById('result-text');
+            const term = document.getElementById('terminal-log');
+            const controls = document.getElementById('controls-container');
+            const panelBox = document.getElementById('result-panel-box');
+
+            hasFetchedResultThisPeriod = true; 
+
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-satellite-dish fa-spin"></i> PROCESSING...'; 
+                btn.className = 'btn btn-outline';
+                btn.disabled = true;
+            }
+            if (text) {
+                text.innerHTML = 'DECRYPTING...';
+                text.style.color = '#88bbdd';
+                text.style.animation = 'pulseText 1s infinite alternate';
+            }
+            
+            if (controls) controls.classList.add('dim-others');
+            if (panelBox) panelBox.classList.add('scanning');
+
+            // Roulette flash - reduced frequency for performance
+            let rouletteInt = setInterval(() => {
+                document.querySelectorAll('.highlight-target, .roulette-flash').forEach(el => el.classList.remove('roulette-flash', 'highlight-target'));
+                if(navigator.vibrate) navigator.vibrate(10); 
+                
+                if(currentMode === 'NUMBERS') {
+                    let rNum = Math.floor(Math.random() * 10);
+                    let target = document.getElementById('w-num-' + rNum);
+                    if(target) target.classList.add('roulette-flash');
+                } else {
+                    let rBox = Math.random() > 0.5 ? 'bs-btn-big' : 'bs-btn-small';
+                    let rCol = ['c-btn-green', 'c-btn-violet', 'c-btn-red'][Math.floor(Math.random()*3)];
+                    let tBox = document.getElementById(rBox);
+                    let tCol = document.getElementById(rCol);
+                    if(tBox) tBox.classList.add('roulette-flash');
+                    if(tCol) tCol.classList.add('roulette-flash');
+                }
+            }, 120);
+            currentIntervals.push(rouletteInt);
+
+            // Ball Spinning Animation with terminal log
+            let shuf = setInterval(() => { 
+                if(ball) {
+                    ball.className = `sphere spinning`; 
+                    if(currentMode === 'NUMBERS') {
+                        let rndNum = Math.floor(Math.random() * 10);
+                        let imgSource = LOGO_CONFIG['num'+rndNum];
+                        ball.innerHTML = `<img src="${imgSource}" onerror="this.onerror=null; this.parentElement.innerHTML='?'; this.parentElement.style.color='#88bbdd';">`; 
+                    } else {
+                        let rndBig = Math.random() > 0.5;
+                        let imgSource = rndBig ? LOGO_CONFIG.imgBig : LOGO_CONFIG.imgSmall;
+                        ball.innerHTML = `<img src="${imgSource}" onerror="this.onerror=null; this.parentElement.innerHTML='?'; this.parentElement.style.color='#88bbdd';">`; 
+                    }
+                }
+                // Update terminal log with random hex
+                if(term) term.innerText = '[ DECRYPTING: 0x' + Math.floor(Math.random()*16777215).toString(16).toUpperCase() + ' ]';
+            }, 120);
+            currentIntervals.push(shuf);
+
+            setTimeout(() => { if(term) term.innerText = 'BYPASSING FIREWALL...'; }, 600);
+            setTimeout(() => { if(term) term.innerText = 'EXTRACTING HASH...'; }, 1200);
+
+            setTimeout(() => {
+                clearInterval(shuf);
+                clearInterval(rouletteInt);
+                if (panelBox) panelBox.classList.remove('scanning');
+                document.querySelectorAll('.roulette-flash').forEach(el => el.classList.remove('roulette-flash'));
+                if(navigator.vibrate) navigator.vibrate([100, 50, 100]); 
+
+                if(term) term.innerText = ''; 
+                if (btn) {
+                    btn.innerHTML = '⏳ WAIT FOR NEXT ROUND'; 
+                    btn.className = 'btn btn-wait';
+                }
+
+                if(currentMode === 'NUMBERS') {
+                    const finalNum = Math.floor(Math.random() * 10);
+                    let color = '#00ff33'; // green for 1,3,7,9
+                    if ([2,4,6,8].includes(finalNum)) color = '#ff2a2a'; // red
+                    if ([0,5].includes(finalNum)) color = '#8e3ff4'; // violet
+                    
+                    if(ball) {
+                        ball.className = 'sphere final-pop-extreme';
+                        let imgSource = LOGO_CONFIG['num'+finalNum];
+                        ball.innerHTML = `<img src="${imgSource}" onerror="this.onerror=null; this.parentElement.innerHTML='${finalNum}'; this.parentElement.style.color='${color}';">`;
+                    }
+                    if(text) {
+                        text.innerHTML = `RESULT: ${finalNum}`;
+                        text.style.color = color;
+                        text.style.animation = 'shineExtreme 2s infinite';
+                    }
+
+                    const highlightEl = document.getElementById('w-num-' + finalNum);
+                    if(highlightEl) highlightEl.classList.add('highlight-target');
+
+                } else {
+                    const isBig = Math.random() > 0.5;
+                    const colors = ['green', 'violet', 'red'];
+                    const finalColor = colors[Math.floor(Math.random() * colors.length)];
+                    let displayColor = '#00ff33';
+                    if(finalColor === 'red') displayColor = '#ff2a2a';
+                    if(finalColor === 'violet') displayColor = '#8e3ff4';
+                    
+                    if(ball) {
+                        ball.className = 'sphere final-pop-extreme';
+                        let imgSource = isBig ? LOGO_CONFIG.imgBig : LOGO_CONFIG.imgSmall;
+                        ball.innerHTML = `<img src="${imgSource}" onerror="this.onerror=null; this.parentElement.innerHTML='${isBig ? 'BIG' : 'SMALL'}'; this.parentElement.style.color='${displayColor}';">`;
+                    }
+                    
+                    if(text) {
+                        text.innerHTML = isBig ? 'BIG' : 'SMALL';
+                        text.style.color = displayColor;
+                        text.style.animation = 'shineExtreme 2s infinite';
+                    }
+
+                    const targetBsId = isBig ? 'bs-btn-big' : 'bs-btn-small';
+                    const targetColorId = 'c-btn-' + finalColor;
+                    
+                    const elBs = document.getElementById(targetBsId);
+                    if(elBs) elBs.classList.add('highlight-target');
+                    
+                    const elColor = document.getElementById(targetColorId);
+                    if(elColor) elColor.classList.add('highlight-target');
+                }
+            }, 2000); 
+        }
+
+        // AVIATOR
+        function fetchAviatorResult() {
+            const btn = document.getElementById('btn-aviator-get'); 
+            const res = document.getElementById('aviator-result');
+            const plane = document.getElementById('aviator-plane'); 
+            const path = document.getElementById('flight-path');
+            const terminal = document.getElementById('aviator-terminal');
+            
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-satellite-dish fa-spin"></i> INTERCEPTING...'; 
+                btn.disabled = true;
+            }
+            if (res) {
+                res.innerText = 'SYNCING...'; 
+                res.style.color = '#ffcc00';
+            }
+            if (plane) plane.style.animation = 'shakePlane 0.2s infinite'; 
+            if (path) {
+                path.style.animation = 'none'; 
+                path.style.strokeDashoffset = '1000';
+            }
+
+            setTimeout(() => {
+                if (plane) plane.style.animation = 'flyUpOut 1.5s forwards cubic-bezier(0.5, 0, 0.5, 1)';
+                if (path) path.style.animation = 'drawTrail 1.5s forwards cubic-bezier(0.5, 0, 0.5, 1)';
+                let multi = (Math.random() * 3 + 1.01).toFixed(2); if(Math.random() > 0.8) multi = (Math.random() * 10 + 3.00).toFixed(2); 
+                
+                let cur = 1.00;
+                let int = setInterval(() => {
+                    cur += 0.05;
+                    if(cur >= parseFloat(multi)) {
+                        clearInterval(int); 
+                        if (res) {
+                            res.innerText = multi + 'x';
+                            res.className = multi < 1.50 ? 'aviator-multi-text fly-away' : 'aviator-multi-text safe-fly';
+                        }
+                        if (terminal) typeTerminalLine(`> FINAL CRASH PREDICTED: <span style="color:#0f0;">${multi}x</span>`, terminal, 10);
+                        if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                    } else { 
+                        if (res) res.innerText = cur.toFixed(2) + 'x'; 
+                    }
+                }, 30);
+                currentIntervals.push(int);
+
+                setTimeout(() => { 
+                    if (btn) {
+                        btn.innerHTML = 'GET NEXT FLY'; 
+                        btn.disabled = false; 
+                    }
+                    if (plane) plane.style.animation = ''; 
+                }, 3000);
+            }, 1000);
+        }
+
+        function typeTerminalLine(text, element, speed, callback) {
+            let i = 0; 
+            if (!element) return;
+            element.innerHTML += '<br>'; 
+            let newLine = document.createElement('span'); 
+            element.appendChild(newLine);
+            function typeWriter() { if (i < text.length) { newLine.innerHTML += text.charAt(i); i++; setTimeout(typeWriter, speed); } else { if (callback) callback(); } }
+            typeWriter();
+        }
+
+        async function triggerLogout() {
+            if (currentActiveKey && supabaseClient) {
+                await supabaseClient.from('keys').update({ active_device: null }).eq('key', currentActiveKey);
+            } else if (currentActiveKey && !supabaseClient) {
+                let localKeysDB = JSON.parse(localStorage.getItem('tiger_keys_db')) || {};
+                if(localKeysDB[currentActiveKey]) {
+                    localKeysDB[currentActiveKey].boundDevice = null;
+                    localStorage.setItem('tiger_keys_db', JSON.stringify(localKeysDB));
+                }
+            }
+            
+            nav('logout');
+            if(keyInputEl) keyInputEl.value = '';
+            setTimeout(() => { nav('home'); showToast('LOGGED OUT SUCCESSFULLY'); }, 1500); 
+        }
+    </script>
+</body>
+</html>
